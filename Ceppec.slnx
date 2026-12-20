@@ -1,0 +1,22 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Ceppec.SharedKernel/Ceppec.SharedKernel.csproj" />
+    <Project Path="src/Ceppec.Domain/Ceppec.Domain.csproj" />
+    <Project Path="src/Ceppec.Application/Ceppec.Application.csproj" />
+    <Project Path="src/Ceppec.Infrastructure/Ceppec.Infrastructure.csproj" />
+    <Project Path="src/Ceppec.Web.Api/Ceppec.Web.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Ceppec.Application.UnitTests/Ceppec.Application.UnitTests.csproj" />
+    <Project Path="tests/Ceppec.IntegrationTests/Ceppec.IntegrationTests.csproj" />
+  </Folder>
+  <!-- Arquitetura: NetArchTest mantido em tests/Ceppec.ArchitectureTests, mas excluído da solução por um problema do SDK .NET 10 (11.0.100) que gera atributos de assembly duplicados (CS0579) e não resolve referências. Pendente: reintegrar após correção de ambiente. -->
+  <Project Path="docker-compose.dcproj">
+    <Build />
+  </Project>
+</Solution>

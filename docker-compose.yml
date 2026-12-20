@@ -1,0 +1,88 @@
+services:
+  # ------------------------------------------------------------------
+  # Banco de dados único (PostgreSQL 17) com volume dedicado.
+  # ------------------------------------------------------------------
+  db:
+    image: postgres:17
+    container_name: ceppec-db
+    environment:
+      - POSTGRES_DB=ceppec
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${DB_PASSWORD:-postgres}
+    volumes:
+      - ceppec_db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ceppec"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ------------------------------------------------------------------
+  # API (.NET 10, Minimal APIs)
+  # ------------------------------------------------------------------
+  api:
+    image: ${DOCKER_REGISTRY-}ceppec-api
+    container_name: ceppec-api
+    build:
+      context: .
+      dockerfile: src/Ceppec.Web.Api/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://+:8080
+      - ConnectionStrings:Database=Host=db;Port=5432;Database=ceppec;Username=postgres;Password=${DB_PASSWORD:-postgres}
+      - Jwt:Secret=${JWT_SECRET}
+      - Jwt:Issuer=ceppec
+      - Jwt:Audience=ceppec-app
+      - Jwt:ExpirationInMinutes=30
+      - Cors:Origem=${CORS_ORIGIN:-https://ceppec.org.br}
+      - Storage:Raiz=/media
+      - Serilog__MinimumLevel__Default=Information
+    ports:
+      - "8080:8080"
+    volumes:
+      - ceppec_media:/media
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # ------------------------------------------------------------------
+  # Front (Next.js) - placeholder.
+  # Substitua o build/Conteúdo deste serviço pelo front Next.js real.
+  # ------------------------------------------------------------------
+  front:
+    image: ${DOCKER_REGISTRY-}ceppec-front
+    container_name: ceppec-front
+    build:
+      context: ./front
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8080
+
+  # ------------------------------------------------------------------
+  # Nginx: proxy reverso + serve mídia (uploads) e front.
+  # ------------------------------------------------------------------
+  nginx:
+    image: nginx:alpine
+    container_name: ceppec-nginx
+    depends_on:
+      - api
+      - front
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ceppec_media:/media:ro
+
+volumes:
+  ceppec_db_data:
+  ceppec_media:

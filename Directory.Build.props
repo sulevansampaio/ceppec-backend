@@ -1,0 +1,29 @@
+<Project>
+  <PropertyGroup>
+	<!--If you want to target .NET 8, uncomment the below line and adjust the Directory.Packages.props file.
+	You will also need to update the Dockerfile to use .NET 8 instead of .NET 10 - both are in Web.Api project.-->
+    <!--<TargetFramework>net8.0</TargetFramework>-->
+
+	<!--If you want to target .NET 9, uncomment the below line and adjust the Directory.Packages.props file.
+	You will also need to update the Dockerfile to use .NET 9 instead of .NET 10 - both are in Web.Api project.-->
+	<!--<TargetFramework>net9.0</TargetFramework>-->
+
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <AnalysisLevel>latest</AnalysisLevel>
+    <AnalysisMode>All</AnalysisMode>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <CodeAnalysisTreatWarningsAsErrors>true</CodeAnalysisTreatWarningsAsErrors>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+
+	<NoWarn>NU1608;NU1903;NU1902;IDE0011;IDE0008;IDE0047;IDE0161;S8969;CA1311;CA1304;CA1308;S927;S3398;CA1055;CA1054;CA1305;S1144;CA1849;CA2016;S8949;CA1854;CA1823;S3241;CA1861;S1481;CA1814;CA1016</NoWarn>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(MSBuildProjectExtension)' != '.dcproj'">
+    <PackageReference Include="SonarAnalyzer.CSharp">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+</Project>

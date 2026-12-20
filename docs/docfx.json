@@ -1,0 +1,59 @@
+{
+  "metadata": [
+    {
+      "src": [
+        {
+          "files": [
+            "src/Ceppec.Web.Api/Ceppec.Web.Api.csproj"
+          ],
+          "exclude": [
+            "**/obj/**",
+            "**/bin/**"
+          ],
+          "src": ".."
+        }
+      ],
+      "dest": "obj/api",
+      "filter": "filterConfig.yml",
+      "properties": {
+        "TargetFramework": "net10.0"
+      }
+    }
+  ],
+  "build": {
+    "content": [
+      {
+        "files": [
+          "api/yml/*.yml"
+        ],
+        "src": "obj"
+      }
+    ],
+    "resource": [
+      {
+        "files": [
+          "images/**"
+        ]
+      }
+    ],
+    "overwrite": [
+      "api/*.md"
+    ],
+    "dest": "site",
+    "globalMetadata": {
+      "_appTitle": "CEPPEC - Loja Virtual do Cerrado",
+      "_appFooter": "CEPPEC - Centro de Produção, Pesquisa e Capacitação do Cerrado",
+      "_enableSearch": true
+    },
+    "globalMetadataFile": "",
+    "fileMetadata": {},
+    "template": [
+      "default",
+      "material"
+    ],
+    "postProcessors": [],
+    "xref": [],
+    "xrefService": "https://xref.docs.microsoft.com/query?uid={uid}",
+    "disableGitFeatures": false
+  }
+}
