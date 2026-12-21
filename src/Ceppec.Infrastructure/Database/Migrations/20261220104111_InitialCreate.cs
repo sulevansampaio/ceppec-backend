@@ -217,37 +217,6 @@ namespace Ceppec.Infrastructure.Database.Migrations
                     { new Guid("11111111-1111-1111-1111-111111111107"), true, 6, new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), "Farinha de cumaru para panificação e bolos.", "Farinha de cumaru.", "Valores nutricionais sob consulta (placeholder aguardando laudo).", "Farinha de Cumaru", "FAR-100", null, null }
                 });
 
-            migrationBuilder.InsertData(
-                schema: "public",
-                table: "gramaturas",
-                columns: new[] { "id", "ativo", "nome", "peso_grama", "preco", "produto_id" },
-                values: new object[,]
-                {
-                    { new Guid("22222222-2222-2222-2222-222222222101"), true, "50g", 50, 12.00m, new Guid("11111111-1111-1111-1111-111111111101") },
-                    { new Guid("22222222-2222-2222-2222-222222222102"), true, "100g", 100, 22.00m, new Guid("11111111-1111-1111-1111-111111111101") },
-                    { new Guid("22222222-2222-2222-2222-222222222103"), true, "100g", 100, 18.00m, new Guid("11111111-1111-1111-1111-111111111102") },
-                    { new Guid("22222222-2222-2222-2222-222222222104"), true, "100g", 100, 35.00m, new Guid("11111111-1111-1111-1111-111111111103") },
-                    { new Guid("22222222-2222-2222-2222-222222222105"), true, "50g", 50, 14.00m, new Guid("11111111-1111-1111-1111-111111111104") },
-                    { new Guid("22222222-2222-2222-2222-222222222106"), true, "100g", 100, 20.00m, new Guid("11111111-1111-1111-1111-111111111105") },
-                    { new Guid("22222222-2222-2222-2222-222222222107"), true, "50g", 50, 9.00m, new Guid("11111111-1111-1111-1111-111111111106") },
-                    { new Guid("22222222-2222-2222-2222-222222222108"), true, "100g", 100, 16.00m, new Guid("11111111-1111-1111-1111-111111111107") }
-                });
-
-            migrationBuilder.InsertData(
-                schema: "public",
-                table: "informacoes_nutricionais",
-                columns: new[] { "id", "atualizado_em", "carboidratos_g", "eh_placeholder", "fibra_g", "gorduras_g", "gorduras_saturadas_g", "percentual_vd_calorias", "porcao_grama", "proteinas_g", "sodio_mg", "produto_id", "calorias" },
-                values: new object[,]
-                {
-                    { new Guid("33333333-3333-3333-3333-333333333101"), new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), 0m, true, 0m, 0m, 0m, 0m, 100, 0m, 0m, new Guid("11111111-1111-1111-1111-111111111101"), 0m },
-                    { new Guid("33333333-3333-3333-3333-333333333102"), new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), 0m, true, 0m, 0m, 0m, 0m, 100, 0m, 0m, new Guid("11111111-1111-1111-1111-111111111102"), 0m },
-                    { new Guid("33333333-3333-3333-3333-333333333103"), new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), 0m, true, 0m, 0m, 0m, 0m, 100, 0m, 0m, new Guid("11111111-1111-1111-1111-111111111103"), 0m },
-                    { new Guid("33333333-3333-3333-3333-333333333104"), new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), 0m, true, 0m, 0m, 0m, 0m, 100, 0m, 0m, new Guid("11111111-1111-1111-1111-111111111104"), 0m },
-                    { new Guid("33333333-3333-3333-3333-333333333105"), new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), 0m, true, 0m, 0m, 0m, 0m, 100, 0m, 0m, new Guid("11111111-1111-1111-1111-111111111105"), 0m },
-                    { new Guid("33333333-3333-3333-3333-333333333106"), new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), 0m, true, 0m, 0m, 0m, 0m, 100, 0m, 0m, new Guid("11111111-1111-1111-1111-111111111106"), 0m },
-                    { new Guid("33333333-3333-3333-3333-333333333107"), new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), 0m, true, 0m, 0m, 0m, 0m, 100, 0m, 0m, new Guid("11111111-1111-1111-1111-111111111107"), 0m }
-                });
-
             migrationBuilder.CreateTable(
                 name: "receitas",
                 schema: "public",
@@ -418,6 +387,37 @@ namespace Ceppec.Infrastructure.Database.Migrations
                         principalTable: "produtos",
                         principalColumn: "id",
                         onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.InsertData(
+                schema: "public",
+                table: "gramaturas",
+                columns: new[] { "id", "ativo", "nome", "peso_grama", "preco", "produto_id" },
+                values: new object[,]
+                {
+                    { new Guid("22222222-2222-2222-2222-222222222101"), true, "50g", 50, 12.00m, new Guid("11111111-1111-1111-1111-111111111101") },
+                    { new Guid("22222222-2222-2222-2222-222222222102"), true, "100g", 100, 22.00m, new Guid("11111111-1111-1111-1111-111111111101") },
+                    { new Guid("22222222-2222-2222-2222-222222222103"), true, "100g", 100, 18.00m, new Guid("11111111-1111-1111-1111-111111111102") },
+                    { new Guid("22222222-2222-2222-2222-222222222104"), true, "100g", 100, 35.00m, new Guid("11111111-1111-1111-1111-111111111103") },
+                    { new Guid("22222222-2222-2222-2222-222222222105"), true, "50g", 50, 14.00m, new Guid("11111111-1111-1111-1111-111111111104") },
+                    { new Guid("22222222-2222-2222-2222-222222222106"), true, "100g", 100, 20.00m, new Guid("11111111-1111-1111-1111-111111111105") },
+                    { new Guid("22222222-2222-2222-2222-222222222107"), true, "50g", 50, 9.00m, new Guid("11111111-1111-1111-1111-111111111106") },
+                    { new Guid("22222222-2222-2222-2222-222222222108"), true, "100g", 100, 16.00m, new Guid("11111111-1111-1111-1111-111111111107") }
+                });
+
+            migrationBuilder.InsertData(
+                schema: "public",
+                table: "informacoes_nutricionais",
+                columns: new[] { "id", "atualizado_em", "carboidratos_g", "eh_placeholder", "fibra_g", "gorduras_g", "gorduras_saturadas_g", "percentual_vd_calorias", "porcao_grama", "proteinas_g", "sodio_mg", "produto_id", "calorias" },
+                values: new object[,]
+                {
+                    { new Guid("33333333-3333-3333-3333-333333333101"), new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), 0m, true, 0m, 0m, 0m, 0m, 100, 0m, 0m, new Guid("11111111-1111-1111-1111-111111111101"), 0m },
+                    { new Guid("33333333-3333-3333-3333-333333333102"), new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), 0m, true, 0m, 0m, 0m, 0m, 100, 0m, 0m, new Guid("11111111-1111-1111-1111-111111111102"), 0m },
+                    { new Guid("33333333-3333-3333-3333-333333333103"), new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), 0m, true, 0m, 0m, 0m, 0m, 100, 0m, 0m, new Guid("11111111-1111-1111-1111-111111111103"), 0m },
+                    { new Guid("33333333-3333-3333-3333-333333333104"), new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), 0m, true, 0m, 0m, 0m, 0m, 100, 0m, 0m, new Guid("11111111-1111-1111-1111-111111111104"), 0m },
+                    { new Guid("33333333-3333-3333-3333-333333333105"), new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), 0m, true, 0m, 0m, 0m, 0m, 100, 0m, 0m, new Guid("11111111-1111-1111-1111-111111111105"), 0m },
+                    { new Guid("33333333-3333-3333-3333-333333333106"), new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), 0m, true, 0m, 0m, 0m, 0m, 100, 0m, 0m, new Guid("11111111-1111-1111-1111-111111111106"), 0m },
+                    { new Guid("33333333-3333-3333-3333-333333333107"), new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc), 0m, true, 0m, 0m, 0m, 0m, 100, 0m, 0m, new Guid("11111111-1111-1111-1111-111111111107"), 0m }
                 });
 
             migrationBuilder.CreateIndex(
