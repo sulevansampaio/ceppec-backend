@@ -57,11 +57,12 @@ Camadas (separação física):
 docker compose up --build -d
 ```
 
-Serviços expostos (via Nginx na porta 80):
-- Front (Next.js / placeholder): http://localhost
-- API: http://localhost/api/v1
-- Documentação interativa (Scalar, só em dev): http://localhost:8080/scalar ou /swagger
-- Health check: http://localhost/health
+Serviços expostos:
+- API: http://localhost:8080
+- Documentação interativa (Scalar, só em dev): http://localhost:8080/scalar
+- Health check: http://localhost:8080/health
+- Nginx (proxy reverso): http://localhost:8082
+- Seq (logs, dev): http://localhost:5341 (se ativado)
 
 ### Variáveis de ambiente
 
@@ -142,6 +143,27 @@ dotnet test Ceppec.slnx --configuration Release
 - Log estruturado (Serilog) com correlation id.
 - Health check `/health` (banco).
 - OpenTelemetry (traces/métricas) exportável via `OTEL_EXPORTER_OTLP_ENDPOINT`.
+
+### Seq (ativo por padrão em desenvolvimento)
+
+O **Seq** está configurado no `appsettings.Development.json` e recebe logs estruturados da API.
+
+- Endpoint do Seq: `http://seq:5341` (dentro do Docker) ou `http://localhost:5341` se você subir o container do Seq.
+- Para ativar o container do Seq no `docker-compose.yml`, descomente o serviço `seq` e aponte a variável `Serilog__WriteTo__Seq__ServerUrl` para `http://seq:5341`.
+
+### Grafana (opcional, comentado no compose)
+
+O `docker-compose.yml` já traz comentados os serviços **Loki**, **Prometheus** e **Grafana** para futura ativação.
+
+Para ativar:
+
+1. Descomente os blocos `loki`, `prometheus` e `grafana` em `docker-compose.yml`.
+2. Defina a variável de ambiente na API:
+   ```env
+   OTEL_EXPORTER_OTLP_ENDPOINT=http://tempo:4317
+   OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
+   ```
+3. Acesse o Grafana em `http://localhost:3001` (usuário: `admin`, senha: `admin` ou a definida em `GF_SECURITY_ADMIN_PASSWORD`).
 
 **Adendo (2026-12-20):** o mini-framework do desenvolvedor usa Seq (gratuito limitado). Avaliar/trocar para **Grafana** (Loki logs, Prometheus métricas, Grafana dashboards) se mais viável no VPS único. Tudo em containers no mesmo compose.
 

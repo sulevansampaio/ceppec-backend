@@ -52,15 +52,30 @@ services:
   # Substitua o build/Conteúdo deste serviço pelo front Next.js real.
   # ------------------------------------------------------------------
   front:
-    image: ${DOCKER_REGISTRY-}ceppec-front
-    container_name: ceppec-front
-    build:
-      context: ./front
-      dockerfile: Dockerfile
-    ports:
-      - "3000:3000"
-    environment:
-      - NEXT_PUBLIC_API_URL=http://localhost:8080
+      build:
+        context: ../ceppec/repo/ceppec-frontend   # <-- ajuste para onde estiver clonado este front
+        dockerfile: Dockerfile
+      container_name: ceppec-front
+      ports:
+        - "3000:3000"
+      environment:
+        # URL que o navegador usará para chamar a API.
+        # Se você acessa o front direto (localhost:3000) ou pelo nginx (localhost:8082),
+        # o navegador roda no seu host, então localhost:8080 funciona porque a api
+        # expõe 8080:8080 no docker-compose do back.
+        - NEXT_PUBLIC_API_URL=http://localhost:8080
+      # Como está no mesmo docker-compose, já compartilha rede com db, api e nginx.
+
+  # front:
+  #   image: ${DOCKER_REGISTRY-}ceppec-front
+  #   container_name: ceppec-front
+  #   build:
+  #     context: ./front
+  #     dockerfile: Dockerfile
+  #   ports:
+  #     - "3000:3000"
+  #   environment:
+  #     - NEXT_PUBLIC_API_URL=http://localhost:8080
 
   # ------------------------------------------------------------------
   # Nginx: proxy reverso + serve mídia (uploads) e front.
@@ -77,6 +92,35 @@ services:
       - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
       - ceppec_media:/media:ro
 
+  # ------------------------------------------------------------------
+  # Observabilidade (comentado por padrão).
+  # Ative se quiser trocar o Seq por Grafana + Loki + Prometheus.
+  # Depois defina OTEL_EXPORTER_OTLP_ENDPOINT=http://tempo:4317 na api.
+  # ------------------------------------------------------------------
+  # loki:
+  #   image: grafana/loki:2.9
+  #   ports:
+  #     - "3100:3100"
+
+  # prometheus:
+  #   image: prom/prometheus:latest
+  #   ports:
+  #     - "9090:9090"
+  #   volumes:
+  #     - ./prometheus.yml:/etc/prometheus/prometheus.yml
+
+  # grafana:
+  #   image: grafana/grafana:latest
+  #   container_name: ceppec-grafana
+  #   ports:
+  #     - "3001:3000"
+  #   environment:
+  #     - GF_SECURITY_ADMIN_PASSWORD=admin
+  #   volumes:
+  #     - grafana_data:/var/lib/grafana
+
 volumes:
   ceppec_db_data:
   ceppec_media:
+  grafana_data:
+

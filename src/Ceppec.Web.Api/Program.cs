@@ -20,8 +20,16 @@ WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 builder.Host.UseSerilog((context, loggerConfig) =>
     loggerConfig.ReadFrom.Configuration(context.Configuration));
 
-builder.Services.AddSwaggerGenWithAuth();
-builder.Services.AddOpenApi();
+builder.Services.AddOpenApi(options =>
+{
+    options.AddDocumentTransformer((document, context, cancellationToken) =>
+    {
+        document.Info.Title = "CEPPEC - Loja Virtual do Cerrado";
+        document.Info.Description = "API da loja virtual do CEPPEC (Centro de Produção, Pesquisa e Capacitação do Cerrado)";
+        document.Info.Version = "v1";
+        return Task.CompletedTask;
+    });
+});
 
 builder.Services
     .AddApplication()
@@ -63,6 +71,7 @@ builder.Services.Configure<RequestLocalizationOptions>(options =>
 WebApplication app = builder.Build();
 
 app.MapEndpoints();
+app.MapOpenApi();
 
 app.UseCors("CeppecCors");
 
@@ -71,8 +80,12 @@ app.UseRequestLocalization(locOptions);
 
 if (app.Environment.IsDevelopment())
 {
-    app.UseSwaggerWithUi();
-    app.MapScalarApiReference();
+    app.MapScalarApiReference(options =>
+    {
+        options.WithTitle("CEPPEC - API");
+        options.WithTheme(ScalarTheme.DeepSpace);
+        options.WithDefaultHttpClient(ScalarTarget.CSharp, ScalarClient.HttpClient);
+    });
     app.ApplyMigrations();
 }
 
